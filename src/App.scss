@@ -1,0 +1,682 @@
+// ==========================================
+// 1. Variables & Design Tokens
+// ==========================================
+$bg-primary: #0b0d10;
+$bg-secondary: #0e1014;
+$bg-card: #12151b;
+$bg-thumb: #181d26;
+$border-color: #1f2530;
+$border-subtle: #1a1e26;
+
+$color-gold: #d4af37;
+$color-gold-dark: #b8860b;
+$text-primary: #ffffff;
+$text-secondary: #e5e7eb;
+$text-muted: #9ca3af;
+$text-dim: #4b5563;
+
+$font-main: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Noto Sans KR', sans-serif;
+$header-height: 80px;
+
+// ==========================================
+// 2. Mixins
+// ==========================================
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin gold-border-hover {
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  &:hover {
+    border-color: $color-gold;
+    box-shadow: 0 4px 20px rgba(212, 175, 55, 0.15);
+  }
+}
+
+// ==========================================
+// 3. Global & Reset
+// ==========================================
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: $header-height;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: $bg-primary;
+  color: $text-secondary;
+  font-family: $font-main;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+// ==========================================
+// 4. Header & Navigation
+// ==========================================
+.header {
+  position: sticky;
+  top: 0;
+  background: rgba(11, 13, 16, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid $border-color;
+  z-index: 100;
+  padding: 18px 0;
+
+  .nav-container {
+    @include flex-between;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .logo {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: $text-primary;
+    text-decoration: none;
+
+    span {
+      color: $color-gold;
+    }
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+
+    a {
+      color: $text-muted;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: $color-gold;
+      }
+    }
+
+    .nav-btn {
+      padding: 8px 18px;
+      border: 1px solid $color-gold;
+      border-radius: 4px;
+      color: $color-gold;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: $color-gold;
+        color: $bg-primary;
+      }
+    }
+  }
+}
+
+// ==========================================
+// 5. Hero Section
+// ==========================================
+.hero-section {
+  padding: 120px 0 90px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 65%);
+
+  .hero-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid $color-gold;
+    color: $color-gold;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+    border-radius: 20px;
+  }
+
+  .hero-title {
+    font-size: 2.8rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: $text-primary;
+    margin-bottom: 20px;
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+    color: $text-muted;
+    max-width: 720px;
+    margin: 0 auto 36px;
+    line-height: 1.8;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding-bottom:10px;
+
+    span {
+      background: #14171d;
+      border: 1px solid #232934;
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: #d1d5db;
+    }
+  }
+}
+
+// ==========================================
+// 6. Projects Section & Slider
+// ==========================================
+.projects-section {
+  padding: 90px 0;
+  border-top: 1px solid $border-subtle;
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 40px;
+
+    .section-label {
+      color: $color-gold;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      color: $text-primary;
+      margin-top: 8px;
+    }
+  }
+
+  // Filter Tabs
+  .filter-tab {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 40px;
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid #232934;
+      color: $text-muted;
+      padding: 8px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.2s ease;
+
+      &.active,
+      &:hover {
+        background: $color-gold;
+        color: $bg-primary;
+        border-color: $color-gold;
+        font-weight: 700;
+      }
+    }
+  }
+
+  .projects-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+
+    .project-card {
+      flex: 0 0 360px;
+      width: 360px;
+      max-width: 360px;
+      margin: 0;
+    }
+  }
+
+  // 3. 개별 카드 컴포넌트 UI
+  .project-card {
+    background: $bg-card;
+    border: 1px solid $border-color;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    @include gold-border-hover;
+
+    &:hover {
+      transform: translateY(-4px);
+    }
+
+    // 썸네일 브라우저 프레임 & 이미지
+    .card-thumb {
+      background: $bg-thumb;
+      border-bottom: 1px solid $border-color;
+
+      .browser-bar {
+        padding: 8px 12px;
+        background: #0f1218;
+        display: flex;
+        gap: 6px;
+
+        .dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          background: #374151;
+        }
+      }
+
+      .thumb-placeholder {
+        height: 180px;
+        width: 100%;
+        overflow: hidden;
+        @include flex-center;
+        background-color: #141820;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          background-color: $text-primary;
+          object-position: top center;
+          display: block;
+          transition: transform 0.3s ease;
+        }
+
+        &:hover img {
+          transform: scale(1.05);
+        }
+
+        span {
+          color: $text-dim;
+          font-size: 0.85rem;
+          font-weight: 500;
+        }
+      }
+    }
+
+    // 카드 본문 내용
+    .card-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+
+      .card-title {
+        font-size: 1.25rem;
+        color: $text-primary;
+        margin-bottom: 10px;
+        font-weight: 700;
+      }
+
+      .card-desc {
+        font-size: 0.9rem;
+        color: $text-muted;
+        line-height: 1.6;
+        margin-bottom: 20px;
+        flex: 1;
+      }
+
+      // 성과/지표 수치 박스
+      .card-metrics {
+        display: flex;
+        gap: 16px;
+        padding: 12px 0;
+        border-top: 1px solid #1c222b;
+        border-bottom: 1px solid #1c222b;
+        margin-bottom: 16px;
+
+        .metric-box {
+          .metric-val {
+            display: block;
+            font-weight: 800;
+            color: $color-gold;
+            font-size: 1.05rem;
+          }
+          .metric-label {
+            font-size: 0.75rem;
+            color: #6b7280;
+          }
+        }
+      }
+      // 스킬 태그
+      .card-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+
+        .tag {
+          background: #1a202a;
+          color: $text-muted;
+          font-size: 0.75rem;
+          padding: 4px 8px;
+          border-radius: 4px;
+        }
+      }
+    }
+  }
+
+  // 3-Split Slider Structure
+  .slider-wrapper {
+    position: relative;
+    width: 100%;
+    padding: 10px 0 40px;
+
+    .slider-track-container {
+      overflow: hidden;
+      width: 100%;
+      padding: 10px 0;
+    }
+
+    .slider-track {
+      display: flex;
+      will-change: transform;
+    }
+
+    .slide-item {
+      flex: 0 0 calc(100% / 3);
+      max-width: calc(100% / 3);
+      padding: 0 14px;
+      box-sizing: border-box;
+    }
+
+    // Navigation Arrows
+    .slide-arrow {
+      position: absolute;
+      top: 45%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(18, 21, 27, 0.9);
+      border: 1px solid $color-gold;
+      color: $color-gold;
+      font-size: 1.1rem;
+      @include flex-center;
+      cursor: pointer;
+      z-index: 10;
+      transition: all 0.25s ease;
+
+      &:hover:not(.disabled) {
+        background: $color-gold;
+        color: $bg-primary;
+        box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+      }
+
+      &.prev { left: -20px; }
+      &.next { right: -20px; }
+
+      &.disabled {
+        opacity: 0.25;
+        cursor: not-allowed;
+        border-color: #374151;
+        color: #6b7280;
+        pointer-events: none;
+      }
+    }
+
+    // Dots Indicator
+    .slider-dots {
+      @include flex-center;
+      gap: 8px;
+      margin-top: 24px;
+
+      .dot-indicator {
+        width: 8px;
+        height: 8px;
+        border-radius: 4px;
+        background: #232934;
+        cursor: pointer;
+        transition: all 0.3s ease;
+
+        &.active {
+          width: 24px;
+          background: $color-gold;
+        }
+      }
+    }
+  }
+}
+
+// ==========================================
+// 7. Skills & Experience Section
+// ==========================================
+.skills-section {
+  padding: 90px 0;
+  border-top: 1px solid $border-subtle;
+  background: $bg-secondary;
+
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+  }
+
+  .section-label {
+    color: $color-gold;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .section-title {
+    font-size: 2rem;
+    color: $text-primary;
+    margin: 8px 0 30px;
+  }
+
+  // Skills Gauge
+  .skill-bars {
+    .skill-item {
+      margin-bottom: 20px;
+
+      .skill-info {
+        @include flex-between;
+        font-size: 0.9rem;
+        margin-bottom: 6px;
+        color: #d1d5db;
+      }
+
+      .bar-bg {
+        width: 100%;
+        height: 6px;
+        background: #1c222b;
+        border-radius: 3px;
+        overflow: hidden;
+
+        .bar-fill {
+          height: 100%;
+          background: linear-gradient(90deg, $color-gold-dark, $color-gold);
+          border-radius: 3px;
+          width: 0%;
+          transition: width 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+      }
+    }
+  }
+
+  // Career Timeline
+  .timeline {
+    border-left: 2px solid $border-color;
+    padding-left: 20px;
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 30px;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: -26px;
+        top: 4px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: $color-gold;
+      }
+
+      .timeline-year {
+        font-size: 0.8rem;
+        color: $color-gold;
+        font-weight: 700;
+      }
+
+      h4 {
+        color: $text-primary;
+        margin: 4px 0 6px;
+      }
+
+      p {
+        color: $text-muted;
+        font-size: 0.85rem;
+      }
+    }
+  }
+}
+
+// ==========================================
+// 8. Footer & Contact
+// ==========================================
+.footer {
+  padding: 80px 0 40px;
+  text-align: center;
+  border-top: 1px solid $border-subtle;
+  background: #08090c;
+
+  .footer-title {
+    font-size: 1.8rem;
+    color: $text-primary;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  .footer-sub {
+    color: $text-muted;
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+  }
+
+  // 작고 세련된 연락처 링크 영역
+  .footer-contact-info {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 10px 24px;
+    background: #12151b;
+    border: 1px solid $border-color;
+    border-radius: 30px;
+    margin-bottom: 20px;
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: $text-secondary;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s ease;
+
+      .contact-label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        color: $color-gold;
+        background: rgba(212, 175, 55, 0.1);
+        padding: 2px 8px;
+        border-radius: 12px;
+      }
+
+      .contact-val {
+        color: #d1d5db;
+        font-family: inherit;
+      }
+
+      &:hover .contact-val {
+        color: $color-gold;
+      }
+    }
+
+    .divider {
+      color: #2b323f;
+      font-size: 0.8rem;
+    }
+  }
+
+  .copyright {
+    margin-top: 40px;
+    font-size: 0.8rem;
+    color: $text-dim;
+  }
+}
+// ==========================================
+// 9. Responsive Breakpoints
+// ==========================================
+@media (max-width: 992px) {
+  .skills-section .grid-2col {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .projects-section .slider-wrapper .slide-item {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 90px 0 60px;
+    .hero-title {
+      font-size: 2rem;
+    }
+  }
+
+  .header .nav-links {
+    display: none; // 모바일 햄버거 메뉴로 확장 가능
+  }
+
+  .projects-grid {
+    .project-card {
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .projects-section .slider-wrapper {
+    .slide-item {
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+    .slide-arrow {
+      &.prev { left: 0; }
+      &.next { right: 0; }
+    }
+  }
+}
